@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TFS/Azure DevOps Column Explorer</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+
+        .connection-panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .connection-panel h2 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 18px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #2a5298;
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1e3c72;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: #fff;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .status {
+            padding: 10px 15px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .results-panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .results-header h2 {
+            color: #1e3c72;
+            font-size: 18px;
+        }
+
+        .search-filter {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-filter input {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            min-width: 200px;
+        }
+
+        .search-filter select {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border-left: 4px solid #2a5298;
+        }
+
+        .stat-item strong {
+            color: #2a5298;
+            font-size: 18px;
+        }
+
+        .stat-item span {
+            color: #666;
+            font-size: 12px;
+            display: block;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            background: #1e3c72;
+            color: #fff;
+            padding: 12px 10px;
+            text-align: left;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        th:hover {
+            background: #2a5298;
+        }
+
+        th .sort-icon {
+            margin-left: 5px;
+            opacity: 0.5;
+        }
+
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .field-type {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .type-string { background: #e3f2fd; color: #1565c0; }
+        .type-integer { background: #fff3e0; color: #ef6c00; }
+        .type-double { background: #fff3e0; color: #ef6c00; }
+        .type-datetime { background: #f3e5f5; color: #7b1fa2; }
+        .type-boolean { background: #e8f5e9; color: #2e7d32; }
+        .type-html { background: #fce4ec; color: #c2185b; }
+        .type-treepath { background: #e0f2f1; color: #00695c; }
+        .type-identity { background: #ede7f6; color: #512da8; }
+        .type-history { background: #fff8e1; color: #ff8f00; }
+        .type-plaintext { background: #eceff1; color: #455a64; }
+        .type-picklist { background: #e1f5fe; color: #0277bd; }
+
+        .copy-btn {
+            background: none;
+            border: 1px solid #ccc;
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #2a5298;
+            color: #fff;
+            border-color: #2a5298;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loader {
+            text-align: center;
+            padding: 40px;
+        }
+
+        .loader::after {
+            content: '';
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid #e0e0e0;
+            border-top-color: #2a5298;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            background: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            background: #2a5298;
+            color: #fff;
+        }
+
+        .tab:hover:not(.active) {
+            background: #e0e0e0;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .field-details {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .field-details pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 TFS / Azure DevOps Column Explorer</h1>
+
+        <div class="connection-panel">
+            <h2>🔗 Connection Settings</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Organization URL</label>
+                    <input type="text" id="orgUrl" placeholder="https://dev.azure.com/yourorg OR https://yourserver/tfs/collection">
+                </div>
+                <div class="form-group">
+                    <label>Personal Access Token (PAT)</label>
+                    <input type="password" id="pat" placeholder="Enter your PAT token">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Project (Optional - for project-specific fields)</label>
+                    <select id="project">
+                        <option value="">-- Connect first to load projects --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Work Item Type (Optional)</label>
+                    <select id="workItemType">
+                        <option value="">-- Select project first --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="btn-group">
+                <button class="btn btn-primary" onclick="connect()">🔌 Connect & Load Fields</button>
+                <button class="btn btn-secondary" onclick="loadProjects()">📁 Load Projects</button>
+                <button class="btn btn-success" onclick="exportToCSV()">📥 Export to CSV</button>
+            </div>
+            <div id="statusMsg" class="status hidden"></div>
+        </div>
+
+        <div class="results-panel">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('all')">All Fields</button>
+                <button class="tab" onclick="switchTab('workitem')">Work Item Fields</button>
+                <button class="tab" onclick="switchTab('custom')">Custom Fields</button>
+                <button class="tab" onclick="switchTab('system')">System Fields</button>
+            </div>
+
+            <div class="results-header">
+                <h2>📋 Available Fields</h2>
+                <div class="search-filter">
+                    <input type="text" id="searchField" placeholder="Search fields..." onkeyup="filterFields()">
+                    <select id="typeFilter" onchange="filterFields()">
+                        <option value="">All Types</option>
+                        <option value="string">String</option>
+                        <option value="integer">Integer</option>
+                        <option value="double">Double</option>
+                        <option value="dateTime">DateTime</option>
+                        <option value="boolean">Boolean</option>
+                        <option value="html">HTML</option>
+                        <option value="treePath">TreePath</option>
+                        <option value="identity">Identity</option>
+                        <option value="history">History</option>
+                        <option value="plainText">PlainText</option>
+                        <option value="picklistString">Picklist</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="stats-bar" id="statsBar">
+                <div class="stat-item">
+                    <strong id="totalCount">0</strong>
+                    <span>Total Fields</span>
+                </div>
+                <div class="stat-item">
+                    <strong id="customCount">0</strong>
+                    <span>Custom Fields</span>
+                </div>
+                <div class="stat-item">
+                    <strong id="systemCount">0</strong>
+                    <span>System Fields</span>
+                </div>
+            </div>
+
+            <div id="loader" class="loader hidden"></div>
+
+            <div class="table-container">
+                <table id="fieldsTable">
+                    <thead>
+                        <tr>
+                            <th onclick="sortTable(0)">#</th>
+                            <th onclick="sortTable(1)">Display Name <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(2)">Reference Name <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(3)">Type <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(4)">Usage <span class="sort-icon">↕</span></th>
+                            <th>Description</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fieldsBody">
+                        <tr>
+                            <td colspan="7" style="text-align: center; padding: 40px; color: #666;">
+                                Connect to TFS/Azure DevOps to load available fields
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let allFields = [];
+        let currentTab = 'all';
+        let sortColumn = -1;
+        let sortDirection = 1;
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMsg');
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            statusDiv.classList.remove('hidden');
+        }
+
+        function hideStatus() {
+            document.getElementById('statusMsg').classList.add('hidden');
+        }
+
+        function getAuthHeader() {
+            const pat = document.getElementById('pat').value;
+            return 'Basic ' + btoa(':' + pat);
+        }
+
+        function getBaseUrl() {
+            let url = document.getElementById('orgUrl').value.trim();
+            if (url.endsWith('/')) url = url.slice(0, -1);
+            return url;
+        }
+
+        async function connect() {
+            const orgUrl = getBaseUrl();
+            const pat = document.getElementById('pat').value;
+            const project = document.getElementById('project').value;
+            const workItemType = document.getElementById('workItemType').value;
+
+            if (!orgUrl || !pat) {
+                showStatus('Please enter Organization URL and PAT token', 'error');
+                return;
+            }
+
+            document.getElementById('loader').classList.remove('hidden');
+            document.getElementById('fieldsBody').innerHTML = '';
+            hideStatus();
+
+            try {
+                let apiUrl;
+                
+                if (workItemType && project) {
+                    // Get fields for specific work item type
+                    apiUrl = `${orgUrl}/${project}/_apis/wit/workitemtypes/${encodeURIComponent(workItemType)}/fields?api-version=6.0`;
+                } else if (project) {
+                    // Get fields for project
+                    apiUrl = `${orgUrl}/${project}/_apis/wit/fields?api-version=6.0`;
+                } else {
+                    // Get all organization fields
+                    apiUrl = `${orgUrl}/_apis/wit/fields?api-version=6.0`;
+                }
+
+                const response = await fetch(apiUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': getAuthHeader(),
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                allFields = data.value || data;
+                
+                updateStats();
+                renderFields();
+                showStatus(`Successfully loaded ${allFields.length} fields`, 'success');
+
+            } catch (error) {
+                showStatus(`Error: ${error.message}`, 'error');
+                document.getElementById('fieldsBody').innerHTML = `
+                    <tr><td colspan="7" style="text-align: center; padding: 40px; color: #dc3545;">
+                        Failed to connect. Please check your URL and PAT token.<br>
+                        <small>${error.message}</small>
+                    </td></tr>`;
+            } finally {
+                document.getElementById('loader').classList.add('hidden');
+            }
+        }
+
+        async function loadProjects() {
+            const orgUrl = getBaseUrl();
+            const pat = document.getElementById('pat').value;
+
+            if (!orgUrl || !pat) {
+                showStatus('Please enter Organization URL and PAT token', 'error');
+                return;
+            }
+
+            try {
+                showStatus('Loading projects...', 'info');
+                
+                const response = await fetch(`${orgUrl}/_apis/projects?api-version=6.0`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': getAuthHeader(),
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                const projectSelect = document.getElementById('project');
+                projectSelect.innerHTML = '<option value="">-- All Organization Fields --</option>';
+                
+                data.value.forEach(project => {
+                    const option = document.createElement('option');
+                    option.value = project.name;
+                    option.textContent = project.name;
+                    projectSelect.appendChild(option);
+                });
+
+                projectSelect.onchange = loadWorkItemTypes;
+                showStatus(`Loaded ${data.value.length} projects`, 'success');
+
+            } catch (error) {
+                showStatus(`Error loading projects: ${error.message}`, 'error');
+            }
+        }
+
+        async function loadWorkItemTypes() {
+            const orgUrl = getBaseUrl();
+            const project = document.getElementById('project').value;
+            const witSelect = document.getElementById('workItemType');
+
+            if (!project) {
+                witSelect.innerHTML = '<option value="">-- Select project first --</option>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${orgUrl}/${project}/_apis/wit/workitemtypes?api-version=6.0`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': getAuthHeader(),
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                witSelect.innerHTML = '<option value="">-- All Work Item Types --</option>';
+                
+                data.value.forEach(wit => {
+                    const option = document.createElement('option');
+                    option.value = wit.name;
+                    option.textContent = wit.name;
+                    witSelect.appendChild(option);
+                });
+
+            } catch (error) {
+                console.error('Error loading work item types:', error);
+            }
+        }
+
+        function updateStats() {
+            const total = allFields.length;
+            const custom = allFields.filter(f => f.referenceName && !f.referenceName.startsWith('System.')).length;
+            const system = allFields.filter(f => f.referenceName && f.referenceName.startsWith('System.')).length;
+
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('customCount').textContent = custom;
+            document.getElementById('systemCount').textContent = system;
+        }
+
+        function getFilteredFields() {
+            const search = document.getElementById('searchField').value.toLowerCase();
+            const typeFilter = document.getElementById('typeFilter').value.toLowerCase();
+
+            return allFields.filter(field => {
+                // Tab filter
+                if (currentTab === 'custom' && field.referenceName?.startsWith('System.')) return false;
+                if (currentTab === 'system' && !field.referenceName?.startsWith('System.')) return false;
+                if (currentTab === 'workitem' && field.usage !== 'workItem') return false;
+
+                // Search filter
+                const matchesSearch = !search || 
+                    (field.name?.toLowerCase().includes(search)) ||
+                    (field.referenceName?.toLowerCase().includes(search)) ||
+                    (field.description?.toLowerCase().includes(search));
+
+                // Type filter
+                const matchesType = !typeFilter || 
+                    (field.type?.toLowerCase().includes(typeFilter));
+
+                return matchesSearch && matchesType;
+            });
+        }
+
+        function renderFields() {
+            const filtered = getFilteredFields();
+            const tbody = document.getElementById('fieldsBody');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr><td colspan="7" style="text-align: center; padding: 40px; color: #666;">
+                        No fields found matching your criteria
+                    </td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((field, index) => `
+                <tr>
+                    <td>${index + 1}</td>
+                    <td><strong>${escapeHtml(field.name || 'N/A')}</strong></td>
+                    <td><code>${escapeHtml(field.referenceName || 'N/A')}</code></td>
+                    <td><span class="field-type type-${(field.type || '').toLowerCase()}">${escapeHtml(field.type || 'Unknown')}</span></td>
+                    <td>${escapeHtml(field.usage || 'N/A')}</td>
+                    <td>${escapeHtml(field.description || '-')}</td>
+                    <td>
+                        <button class="copy-btn" onclick="copyToClipboard('${escapeHtml(field.referenceName || '')}')">📋 Copy</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterFields() {
+            renderFields();
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+            renderFields();
+        }
+
+        function sortTable(columnIndex) {
+            if (sortColumn === columnIndex) {
+                sortDirection *= -1;
+            } else {
+                sortColumn = columnIndex;
+                sortDirection = 1;
+            }
+
+            const keys = ['', 'name', 'referenceName', 'type', 'usage', 'description'];
+            const key = keys[columnIndex];
+
+            if (key) {
+                allFields.sort((a, b) => {
+                    const aVal = (a[key] || '').toLowerCase();
+                    const bVal = (b[key] || '').toLowerCase();
+                    return aVal.localeCompare(bVal) * sortDirection;
+                });
+                renderFields();
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showStatus(`Copied: ${text}`, 'success');
+                setTimeout(hideStatus, 2000);
+            });
+        }
+
+        function exportToCSV() {
+            if (allFields.length === 0) {
+                showStatus('No fields to export. Connect first.', 'error');
+                return;
+            }
+
+            const filtered = getFilteredFields();
+            const headers = ['Display Name', 'Reference Name', 'Type', 'Usage', 'Description', 'Read Only', 'Supported Operations'];
+            const rows = filtered.map(f => [
+                f.name || '',
+                f.referenceName || '',
+                f.type || '',
+                f.usage || '',
+                (f.description || '').replace(/"/g, '""'),
+                f.readOnly || false,
+                (f.supportedOperations || []).join('; ')
+            ]);
+
+            const csv = [headers, ...rows].map(row => 
+                row.map(cell => `"${cell}"`).join(',')
+            ).join('\n');
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `tfs-fields-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            showStatus(`Exported ${filtered.length} fields to CSV`, 'success');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
