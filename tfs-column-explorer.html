@@ -156,6 +156,129 @@
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
         }
 
+        /* ── Work Item Lookup panel ─────────────────────────────────────────── */
+        .lookup-panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .lookup-panel h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .lookup-panel .lookup-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 10px;
+        }
+        .lookup-panel input[type="text"] {
+            flex: 0 0 220px;
+            padding: 10px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .lookup-panel input[type="text"]:focus {
+            outline: none;
+            border-color: #2a5298;
+        }
+        .lookup-panel .lookup-hint {
+            color: #666;
+            font-size: 12px;
+            flex: 1 1 260px;
+        }
+        .lookup-panel .lookup-summary {
+            background: #f8f9fa;
+            border-left: 4px solid #2a5298;
+            border-radius: 6px;
+            padding: 10px 14px;
+            margin: 10px 0 14px;
+            font-size: 13px;
+            color: #1e3c72;
+            display: none;
+        }
+        .lookup-panel .lookup-summary.visible { display: block; }
+        .lookup-panel .lookup-summary strong { color: #1e3c72; }
+        .lookup-panel .lookup-summary .lookup-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 3px;
+        }
+        .lookup-panel .lookup-summary .lookup-meta {
+            color: #555;
+            font-size: 12px;
+        }
+        .lookup-panel .lookup-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .lookup-panel .lookup-search input {
+            flex: 1 1 300px;
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .lookup-panel .lookup-search label {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+            color: #333;
+            white-space: nowrap;
+        }
+        .lookup-panel #lookupBody td.lookup-val {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            color: #212529;
+            word-break: break-word;
+            max-width: 600px;
+            white-space: pre-wrap;
+        }
+        .lookup-panel #lookupBody td.lookup-val.empty {
+            color: #adb5bd;
+            font-style: italic;
+        }
+        .lookup-panel #lookupBody td.lookup-ref {
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            color: #6f42c1;
+            white-space: nowrap;
+        }
+        .lookup-panel .copy-btn {
+            background: #6c757d;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            padding: 3px 8px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .lookup-panel .copy-btn:hover { background: #495057; }
+        .lookup-panel .copy-btn.copied { background: #28a745; }
+        .lookup-panel .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: #adb5bd;
+            font-size: 13px;
+        }
+
         .results-header {
             display: flex;
             justify-content: space-between;
@@ -367,6 +490,129 @@
             overflow-x: auto;
             margin-top: 10px;
         }
+
+        .btn-warning {
+            background: #fd7e14;
+            color: #fff;
+        }
+
+        .btn-warning:hover {
+            background: #e8690b;
+        }
+
+        .area-paths-panel {
+            background: #fff;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .area-paths-panel.hidden {
+            display: none;
+        }
+
+        .area-paths-panel h2 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .area-path-indent {
+            display: inline-block;
+        }
+
+        .area-path-level-badge {
+            display: inline-block;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 700;
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+
+        .ap-tree-line {
+            color: #aaa;
+            font-family: monospace;
+            margin-right: 4px;
+        }
+
+        .has-children-yes {
+            color: #2e7d32;
+            font-weight: 600;
+        }
+
+        .has-children-no {
+            color: #9e9e9e;
+        }
+
+        .area-stats-bar {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .area-stat-item {
+            background: #f8f9fa;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border-left: 4px solid #fd7e14;
+        }
+
+        .area-stat-item strong {
+            color: #fd7e14;
+            font-size: 18px;
+        }
+
+        .area-stat-item span {
+            color: #666;
+            font-size: 12px;
+            display: block;
+        }
+
+        .area-search-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .area-search-bar input {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            min-width: 220px;
+            font-size: 14px;
+        }
+
+        .area-search-bar input:focus {
+            outline: none;
+            border-color: #fd7e14;
+        }
+
+        .copy-path-btn {
+            background: none;
+            border: 1px solid #fd7e14;
+            color: #fd7e14;
+            padding: 3px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.2s;
+        }
+
+        .copy-path-btn:hover {
+            background: #fd7e14;
+            color: #fff;
+        }
     </style>
 </head>
 <body>
@@ -402,9 +648,106 @@
             <div class="btn-group">
                 <button class="btn btn-primary" onclick="connect()">🔌 Connect & Load Fields</button>
                 <button class="btn btn-secondary" onclick="loadProjects()">📁 Load Projects</button>
+                <button class="btn btn-warning" onclick="fetchAreaPaths()">🗂️ Fetch Area Paths</button>
                 <button class="btn btn-success" onclick="exportToCSV()">📥 Export to CSV</button>
             </div>
             <div id="statusMsg" class="status hidden"></div>
+        </div>
+
+        <!-- Area Paths Panel -->
+        <div class="area-paths-panel hidden" id="areaPathsPanel">
+            <h2>
+                <span>🗂️ Area Paths — <span id="areaPathsProjectLabel"></span></span>
+                <div style="display:flex;gap:8px;">
+                    <button class="btn btn-warning" onclick="exportAreaPathsToCSV()" style="padding:6px 14px;font-size:13px;">📥 Export CSV</button>
+                    <button class="btn btn-secondary" onclick="document.getElementById('areaPathsPanel').classList.add('hidden')" style="padding:6px 14px;font-size:13px;">✕ Close</button>
+                </div>
+            </h2>
+
+            <div class="area-stats-bar">
+                <div class="area-stat-item">
+                    <strong id="apTotalCount">0</strong>
+                    <span>Total Area Paths</span>
+                </div>
+                <div class="area-stat-item">
+                    <strong id="apMaxDepth">0</strong>
+                    <span>Max Depth</span>
+                </div>
+                <div class="area-stat-item">
+                    <strong id="apLeafCount">0</strong>
+                    <span>Leaf Nodes</span>
+                </div>
+            </div>
+
+            <div class="area-search-bar">
+                <input type="text" id="areaSearchInput" placeholder="Search area paths..." oninput="filterAreaPaths()">
+                <label style="font-size:13px;color:#555;">
+                    <input type="checkbox" id="apShowIds" onchange="renderAreaPaths()" style="margin-right:4px;">Show IDs & GUIDs
+                </label>
+            </div>
+
+            <div class="table-container">
+                <table id="areaPathsTable">
+                    <thead>
+                        <tr>
+                            <th style="width:36px">#</th>
+                            <th>Area Path (Name Tree)</th>
+                            <th>Full Path</th>
+                            <th>Level</th>
+                            <th>Has Children</th>
+                            <th id="apIdCol" class="hidden">ID</th>
+                            <th id="apGuidCol" class="hidden">Identifier (GUID)</th>
+                            <th>Start Date</th>
+                            <th>Finish Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="areaPathsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ── Work Item Lookup Panel ───────────────────────────────────── -->
+        <div class="lookup-panel">
+            <h2>
+                <span>🔎 Work Item Lookup — Fetch Field Values by ID</span>
+                <button class="btn btn-secondary" onclick="clearLookup()" style="padding:6px 14px;font-size:13px;">✕ Clear</button>
+            </h2>
+            <div class="lookup-row">
+                <input type="text" id="lookupId" placeholder="Enter Work Item ID (e.g. 123456)"
+                    onkeydown="if(event.key==='Enter')fetchWorkItemById()" inputmode="numeric">
+                <button class="btn btn-primary" onclick="fetchWorkItemById()">🔍 Fetch Fields</button>
+                <span class="lookup-hint">
+                    Uses the connection settings above. Returns every field present on the work item (including custom fields, identity, HTML, etc.).
+                </span>
+            </div>
+
+            <div id="lookupSummary" class="lookup-summary"></div>
+
+            <div id="lookupResultBlock" style="display:none;">
+                <div class="lookup-search">
+                    <input type="text" id="lookupSearch" placeholder="Filter fields by name, reference, or value..." oninput="filterLookupFields()">
+                    <label><input type="checkbox" id="lookupHideEmpty" onchange="filterLookupFields()"> Hide empty</label>
+                    <span style="color:#666;font-size:12px;align-self:center;"><strong id="lookupVisibleCount">0</strong> / <strong id="lookupTotalCount">0</strong> fields</span>
+                </div>
+                <div class="table-container">
+                    <table id="lookupTable">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">#</th>
+                                <th style="width:220px;">Display Name</th>
+                                <th style="width:260px;">Reference Name</th>
+                                <th>Value</th>
+                                <th style="width:60px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lookupBody">
+                            <tr><td colspan="5" class="empty-state">Enter a work item ID above and click <strong>Fetch Fields</strong>.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
         <div class="results-panel">
@@ -458,17 +801,18 @@
                     <thead>
                         <tr>
                             <th onclick="sortTable(0)">#</th>
-                            <th onclick="sortTable(1)">Display Name <span class="sort-icon">↕</span></th>
-                            <th onclick="sortTable(2)">Reference Name <span class="sort-icon">↕</span></th>
-                            <th onclick="sortTable(3)">Type <span class="sort-icon">↕</span></th>
-                            <th onclick="sortTable(4)">Usage <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(1)">Field ID <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(2)">Display Name <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(3)">Reference Name <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(4)">Type <span class="sort-icon">↕</span></th>
+                            <th onclick="sortTable(5)">Usage <span class="sort-icon">↕</span></th>
                             <th>Description</th>
                             <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody id="fieldsBody">
                         <tr>
-                            <td colspan="7" style="text-align: center; padding: 40px; color: #666;">
+                            <td colspan="8" style="text-align: center; padding: 40px; color: #666;">
                                 Connect to TFS/Azure DevOps to load available fields
                             </td>
                         </tr>
@@ -549,6 +893,10 @@
 
                 const data = await response.json();
                 allFields = data.value || data;
+                if (allFields.length > 0) {
+                    console.log('[TFS Fields] Sample field keys:', Object.keys(allFields[0]));
+                    console.log('[TFS Fields] Sample field:', allFields[0]);
+                }
                 
                 updateStats();
                 renderFields();
@@ -557,7 +905,7 @@
             } catch (error) {
                 showStatus(`Error: ${error.message}`, 'error');
                 document.getElementById('fieldsBody').innerHTML = `
-                    <tr><td colspan="7" style="text-align: center; padding: 40px; color: #dc3545;">
+                    <tr><td colspan="8" style="text-align: center; padding: 40px; color: #dc3545;">
                         Failed to connect. Please check your URL and PAT token.<br>
                         <small>${error.message}</small>
                     </td></tr>`;
@@ -687,7 +1035,7 @@
 
             if (filtered.length === 0) {
                 tbody.innerHTML = `
-                    <tr><td colspan="7" style="text-align: center; padding: 40px; color: #666;">
+                    <tr><td colspan="8" style="text-align: center; padding: 40px; color: #666;">
                         No fields found matching your criteria
                     </td></tr>`;
                 return;
@@ -696,6 +1044,7 @@
             tbody.innerHTML = filtered.map((field, index) => `
                 <tr>
                     <td>${index + 1}</td>
+                    <td><code style="font-size:0.78em;color:#6366f1;">${escapeHtml(String(field.fieldId ?? field.id ?? '-'))}</code></td>
                     <td><strong>${escapeHtml(field.name || 'N/A')}</strong></td>
                     <td><code>${escapeHtml(field.referenceName || 'N/A')}</code></td>
                     <td><span class="field-type type-${(field.type || '').toLowerCase()}">${escapeHtml(field.type || 'Unknown')}</span></td>
@@ -727,13 +1076,19 @@
                 sortDirection = 1;
             }
 
-            const keys = ['', 'name', 'referenceName', 'type', 'usage', 'description'];
+            const keys = ['', 'fieldId', 'name', 'referenceName', 'type', 'usage', 'description'];
             const key = keys[columnIndex];
 
             if (key) {
                 allFields.sort((a, b) => {
-                    const aVal = (a[key] || '').toLowerCase();
-                    const bVal = (b[key] || '').toLowerCase();
+                    // For Field ID column, try fieldId first then id
+                    const aVal = key === 'fieldId'
+                        ? (a.fieldId ?? a.id ?? 0)
+                        : (a[key] || '').toString().toLowerCase();
+                    const bVal = key === 'fieldId'
+                        ? (b.fieldId ?? b.id ?? 0)
+                        : (b[key] || '').toString().toLowerCase();
+                    if (typeof aVal === 'number') return (aVal - bVal) * sortDirection;
                     return aVal.localeCompare(bVal) * sortDirection;
                 });
                 renderFields();
@@ -784,6 +1139,364 @@
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
+        }
+
+        // ── Area Paths ────────────────────────────────────────────────────────
+
+        let allAreaPaths = [];   // flat list after tree traversal
+        let filteredAreaPaths = [];
+
+        async function fetchAreaPaths() {
+            const orgUrl = getBaseUrl();
+            const pat = document.getElementById('pat').value;
+            const project = document.getElementById('project').value;
+
+            if (!orgUrl || !pat) {
+                showStatus('Please enter Organization URL and PAT token', 'error');
+                return;
+            }
+            if (!project) {
+                showStatus('Please select a project first to fetch its area paths', 'error');
+                return;
+            }
+
+            showStatus(`Fetching area paths for project "${project}"…`, 'info');
+            document.getElementById('loader').classList.remove('hidden');
+            allAreaPaths = [];
+
+            try {
+                const apiUrl = `${orgUrl}/${encodeURIComponent(project)}/_apis/wit/classificationnodes/areas?$depth=100&api-version=6.0`;
+
+                const response = await fetch(apiUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': getAuthHeader(),
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const root = await response.json();
+
+                // Flatten the tree recursively
+                function flattenNode(node, level) {
+                    const entry = {
+                        id: node.id,
+                        identifier: node.identifier || '',
+                        name: node.name || '',
+                        path: node.path || '',
+                        structureType: node.structureType || '',
+                        hasChildren: !!node.hasChildren,
+                        level: level,
+                        startDate: (node.attributes && node.attributes.startDate) ? node.attributes.startDate : '',
+                        finishDate: (node.attributes && node.attributes.finishDate) ? node.attributes.finishDate : ''
+                    };
+                    allAreaPaths.push(entry);
+                    if (node.children && node.children.length > 0) {
+                        node.children.forEach(child => flattenNode(child, level + 1));
+                    }
+                }
+
+                flattenNode(root, 0);
+
+                // Update stats
+                const maxDepth = allAreaPaths.reduce((m, n) => Math.max(m, n.level), 0);
+                const leafCount = allAreaPaths.filter(n => !n.hasChildren).length;
+                document.getElementById('apTotalCount').textContent = allAreaPaths.length;
+                document.getElementById('apMaxDepth').textContent = maxDepth;
+                document.getElementById('apLeafCount').textContent = leafCount;
+                document.getElementById('areaPathsProjectLabel').textContent = project;
+
+                filteredAreaPaths = [...allAreaPaths];
+                renderAreaPaths();
+
+                document.getElementById('areaPathsPanel').classList.remove('hidden');
+                document.getElementById('areaPathsPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                showStatus(`Loaded ${allAreaPaths.length} area path nodes for "${project}"`, 'success');
+
+            } catch (error) {
+                showStatus(`Error fetching area paths: ${error.message}`, 'error');
+            } finally {
+                document.getElementById('loader').classList.add('hidden');
+            }
+        }
+
+        function filterAreaPaths() {
+            const search = document.getElementById('areaSearchInput').value.toLowerCase();
+            if (!search) {
+                filteredAreaPaths = [...allAreaPaths];
+            } else {
+                filteredAreaPaths = allAreaPaths.filter(n =>
+                    n.name.toLowerCase().includes(search) ||
+                    n.path.toLowerCase().includes(search)
+                );
+            }
+            renderAreaPaths();
+        }
+
+        function renderAreaPaths() {
+            const tbody = document.getElementById('areaPathsBody');
+            const showIds = document.getElementById('apShowIds').checked;
+
+            // Toggle ID/GUID columns
+            document.getElementById('apIdCol').classList.toggle('hidden', !showIds);
+            document.getElementById('apGuidCol').classList.toggle('hidden', !showIds);
+
+            if (filteredAreaPaths.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:40px;color:#666;">No area paths found</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filteredAreaPaths.map((node, i) => {
+                const indent = '&nbsp;'.repeat(node.level * 4);
+                const treePrefix = node.level === 0 ? '' : '<span class="ap-tree-line">└─</span> ';
+                const hasChildLabel = node.hasChildren
+                    ? '<span class="has-children-yes">✔ Yes</span>'
+                    : '<span class="has-children-no">— No</span>';
+                const startDate = node.startDate ? new Date(node.startDate).toLocaleDateString() : '<span style="color:#bbb">—</span>';
+                const finishDate = node.finishDate ? new Date(node.finishDate).toLocaleDateString() : '<span style="color:#bbb">—</span>';
+
+                return `<tr>
+                    <td>${i + 1}</td>
+                    <td>${indent}${treePrefix}<strong>${escapeHtml(node.name)}</strong></td>
+                    <td><code style="font-size:12px">${escapeHtml(node.path)}</code></td>
+                    <td><span class="area-path-level-badge">L${node.level}</span></td>
+                    <td>${hasChildLabel}</td>
+                    ${showIds ? `<td>${node.id}</td><td><code style="font-size:11px">${escapeHtml(node.identifier)}</code></td>` : ''}
+                    <td>${startDate}</td>
+                    <td>${finishDate}</td>
+                    <td>
+                        <button class="copy-path-btn" onclick="copyToClipboard('${escapeHtml(node.path).replace(/'/g, "\\'")}')">📋 Copy Path</button>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function exportAreaPathsToCSV() {
+            if (allAreaPaths.length === 0) {
+                showStatus('No area paths to export.', 'error');
+                return;
+            }
+            const project = document.getElementById('project').value;
+            const headers = ['#', 'Name', 'Full Path', 'Level', 'Has Children', 'ID', 'Identifier (GUID)', 'Start Date', 'Finish Date'];
+            const rows = filteredAreaPaths.map((n, i) => [
+                i + 1,
+                n.name,
+                n.path,
+                n.level,
+                n.hasChildren ? 'Yes' : 'No',
+                n.id,
+                n.identifier,
+                n.startDate ? new Date(n.startDate).toLocaleDateString() : '',
+                n.finishDate ? new Date(n.finishDate).toLocaleDateString() : ''
+            ]);
+            const csv = [headers, ...rows].map(row => row.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `area-paths-${project}-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showStatus(`Exported ${filteredAreaPaths.length} area paths to CSV`, 'success');
+        }
+
+        // ═══════════════════════════════════════════════════════════════════════
+        //   WORK ITEM LOOKUP — fetch a single item's field values by its ID
+        // ═══════════════════════════════════════════════════════════════════════
+        let lookupCurrentFields = []; // [{displayName, referenceName, rawValue, displayValue, isEmpty}, ...]
+
+        async function fetchWorkItemById() {
+            const idRaw = document.getElementById('lookupId').value.trim();
+            if (!idRaw) { showStatus('Please enter a Work Item ID', 'error'); return; }
+            if (!/^\d+$/.test(idRaw)) { showStatus('Work Item ID must be a positive integer', 'error'); return; }
+
+            const orgUrl = getBaseUrl();
+            const pat    = document.getElementById('pat').value;
+            if (!orgUrl || !pat) { showStatus('Enter Organization URL and PAT above first', 'error'); return; }
+
+            const id = parseInt(idRaw, 10);
+            const project = document.getElementById('project').value;
+            // $expand=all returns every field (including relations/links). ?fields=* is a fallback.
+            const apiUrl = project
+                ? `${orgUrl}/${project}/_apis/wit/workitems/${id}?$expand=all&api-version=6.0`
+                : `${orgUrl}/_apis/wit/workitems/${id}?$expand=all&api-version=6.0`;
+
+            const tbody = document.getElementById('lookupBody');
+            const summary = document.getElementById('lookupSummary');
+            const resultBlock = document.getElementById('lookupResultBlock');
+            tbody.innerHTML = `<tr><td colspan="5" class="empty-state">⏳ Fetching work item #${id}…</td></tr>`;
+            resultBlock.style.display = 'block';
+            summary.classList.remove('visible');
+            hideStatus();
+
+            try {
+                const resp = await fetch(apiUrl, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': getAuthHeader(),
+                        'Content-Type': 'application/json'
+                    }
+                });
+                if (!resp.ok) {
+                    if (resp.status === 404) throw new Error(`Work item #${id} not found (or you don't have access)`);
+                    if (resp.status === 401) throw new Error(`Unauthorized — check your PAT token`);
+                    throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+                }
+                const data = await resp.json();
+                renderLookupResult(id, data);
+                showStatus(`Loaded ${lookupCurrentFields.length} fields from work item #${id}`, 'success');
+            } catch (err) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state" style="color:#dc3545;">❌ ${escapeHtml(err.message)}</td></tr>`;
+                summary.classList.remove('visible');
+                showStatus('Lookup failed: ' + err.message, 'error');
+            }
+        }
+
+        function renderLookupResult(id, data) {
+            const fieldsObj = data.fields || {};
+            // Build display-name lookup from allFields (loaded by Connect).
+            // Falls back to the last segment of the reference name if we haven't connected yet.
+            const refToDisplay = {};
+            (allFields || []).forEach(f => {
+                const ref = f.referenceName || f.ReferenceName;
+                const dn  = f.name || f.displayName || f.Name;
+                if (ref && dn) refToDisplay[ref] = dn;
+            });
+
+            // Build normalized row list
+            lookupCurrentFields = Object.keys(fieldsObj).sort().map(ref => {
+                const raw = fieldsObj[ref];
+                const display = refToDisplay[ref] || ref.split('.').pop();
+                const { text, empty } = formatFieldValue(raw);
+                return {
+                    displayName: display,
+                    referenceName: ref,
+                    rawValue: raw,
+                    displayValue: text,
+                    isEmpty: empty
+                };
+            });
+
+            // Summary row
+            const title   = fieldsObj['System.Title']        || '(no title)';
+            const type    = fieldsObj['System.WorkItemType'] || '-';
+            const state   = fieldsObj['System.State']        || '-';
+            const area    = fieldsObj['System.AreaPath']     || '-';
+            const iter    = fieldsObj['System.IterationPath']|| '-';
+            const summary = document.getElementById('lookupSummary');
+            summary.innerHTML = `
+                <div class="lookup-title">#${id} — ${escapeHtml(String(title))}</div>
+                <div class="lookup-meta">
+                    <strong>Type:</strong> ${escapeHtml(String(type))} &nbsp;|&nbsp;
+                    <strong>State:</strong> ${escapeHtml(String(state))} &nbsp;|&nbsp;
+                    <strong>Area:</strong> ${escapeHtml(String(area))} &nbsp;|&nbsp;
+                    <strong>Iteration:</strong> ${escapeHtml(String(iter))}
+                </div>`;
+            summary.classList.add('visible');
+
+            filterLookupFields();
+        }
+
+        function formatFieldValue(v) {
+            if (v === null || v === undefined || v === '') return { text: '(empty)', empty: true };
+            if (typeof v === 'string') {
+                // Identity fields often come back as "Name <email>" strings; keep as-is.
+                return { text: v, empty: false };
+            }
+            if (typeof v === 'number' || typeof v === 'boolean') {
+                return { text: String(v), empty: false };
+            }
+            if (typeof v === 'object') {
+                // Identity object
+                if (v.displayName) {
+                    const email = v.uniqueName || v.email || '';
+                    return { text: email ? `${v.displayName} <${email}>` : v.displayName, empty: false };
+                }
+                // Generic object — pretty-print
+                try { return { text: JSON.stringify(v, null, 2), empty: false }; }
+                catch (e) { return { text: String(v), empty: false }; }
+            }
+            return { text: String(v), empty: false };
+        }
+
+        function filterLookupFields() {
+            const q     = (document.getElementById('lookupSearch').value || '').toLowerCase().trim();
+            const hide  = document.getElementById('lookupHideEmpty').checked;
+            const tbody = document.getElementById('lookupBody');
+
+            const filtered = lookupCurrentFields.filter(f => {
+                if (hide && f.isEmpty) return false;
+                if (!q) return true;
+                return f.displayName.toLowerCase().includes(q)
+                    || f.referenceName.toLowerCase().includes(q)
+                    || (f.displayValue || '').toLowerCase().includes(q);
+            });
+
+            document.getElementById('lookupTotalCount').textContent   = lookupCurrentFields.length;
+            document.getElementById('lookupVisibleCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="empty-state">No fields match your filter.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((f, i) => {
+                const valClass  = f.isEmpty ? 'lookup-val empty' : 'lookup-val';
+                const copyAttr  = f.isEmpty ? '' : `onclick="copyFieldValue(this, ${i})"`;
+                const copyTitle = f.isEmpty ? 'Nothing to copy' : 'Copy value';
+                const copyDisabled = f.isEmpty ? 'disabled style="opacity:0.4;cursor:not-allowed;"' : '';
+                return `<tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${escapeHtml(f.displayName)}</strong></td>
+                    <td class="lookup-ref">${escapeHtml(f.referenceName)}</td>
+                    <td class="${valClass}">${escapeHtml(f.displayValue)}</td>
+                    <td><button class="copy-btn" data-idx="${i}" ${copyAttr} ${copyDisabled} title="${copyTitle}">📋</button></td>
+                </tr>`;
+            }).join('');
+        }
+
+        function copyFieldValue(btn, idx) {
+            // idx refers to the filtered index; re-derive from the button row by reading its row data
+            const row = btn.closest('tr');
+            const valCell = row?.children?.[3];
+            const text = valCell ? valCell.textContent : '';
+            if (!text) return;
+            const done = () => {
+                const prev = btn.textContent;
+                btn.textContent = '✓';
+                btn.classList.add('copied');
+                setTimeout(() => { btn.textContent = prev || '📋'; btn.classList.remove('copied'); }, 1200);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+            } else {
+                fallbackCopy(text, done);
+            }
+        }
+
+        function fallbackCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); cb && cb(); } catch(e) {}
+            document.body.removeChild(ta);
+        }
+
+        function clearLookup() {
+            document.getElementById('lookupId').value = '';
+            document.getElementById('lookupSearch').value = '';
+            document.getElementById('lookupHideEmpty').checked = false;
+            document.getElementById('lookupBody').innerHTML = `<tr><td colspan="5" class="empty-state">Enter a work item ID above and click <strong>Fetch Fields</strong>.</td></tr>`;
+            document.getElementById('lookupSummary').classList.remove('visible');
+            document.getElementById('lookupResultBlock').style.display = 'none';
+            lookupCurrentFields = [];
+            hideStatus();
         }
     </script>
 </body>
